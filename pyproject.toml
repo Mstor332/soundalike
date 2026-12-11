@@ -1,0 +1,13 @@
+[project]
+name = "sang-app"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "flask>=3.1.3",
+    "httpx>=0.29.0",
+    "numpy>=2.5.5",
+    "pandas>=3.1.2",
+    "streamlit>=1.68.0",
+]
