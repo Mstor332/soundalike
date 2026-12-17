@@ -1,9 +1,18 @@
 import pandas as pd
 import numpy as np
+import ast
 
-# Load data and remove duplicates
+
+# Turns "['Ciara', 'Justin Timberlake']" into "Ciara, Justin Timberlake"
+def clean_artists(text):
+    artist_list = ast.literal_eval(text)
+    return ", ".join(artist_list)
+
+
+# Load data, remove duplicates and clean up artist names
 df = pd.read_csv("data.csv")
 df = df.drop_duplicates(subset=["name", "artists"]).reset_index(drop=True)
+df["artists"] = df["artists"].apply(clean_artists)
 
 features = [
     "tempo", "energy", "loudness", "speechiness", "key", "danceability",
