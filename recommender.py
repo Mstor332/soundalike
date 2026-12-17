@@ -40,10 +40,21 @@ def cosine_similarity(a, b):
         return 0
     return np.dot(a, b) / length
 
+# Returns the 10 most popular songs where every search word is in the name or artist
+def search_songs(text):
+    matches = df
+
+    for word in text.split():
+        combined = matches["name"] + " " + matches["artists"]
+        matches = matches[combined.str.contains(word, case=False, regex=False)]
+
+    top10 = matches.sort_values(by="popularity", ascending=False).head(10)
+
+    return top10[["id", "name", "artists"]].to_dict("records")
 
 # Finds the 5 songs most similar to song_name
-def find_similar(song_name):
-    matches = df[df["name"].str.lower() == song_name.lower()]
+def find_similar(song_id):
+    matches = df[df["id"] == song_id]
 
     if len(matches) == 0:
         return None
