@@ -44,8 +44,9 @@ Open http://localhost:8501 in your browser.
 | Method | Endpoint | Description |
 |---|---|---|
 | GET | `/songs` | Returns the first 10 songs |
-| GET | `/recommend?song=<name>` | Returns the searched song and 5 similar songs |
+| GET | `/search?q=<text>` | Returns up to 10 songs where every word is in the name or artist |
+| GET | `/recommend?id=<song id>` | Returns the chosen song and 5 similar songs |
 
-Errors: `400` if no song is given, `404` if the song is not found.
+Errors: `400` if `q` or `id` is missing, `404` if no song has the given id.
 
 More features coming soon...
