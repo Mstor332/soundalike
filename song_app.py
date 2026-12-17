@@ -1,8 +1,10 @@
 import httpx
 import streamlit as st
 
-st.title("Soundalike")
-st.write("Find songs that sound like ur favourite song!")
+st.set_page_config(page_title="Soundalike", page_icon=":material/graphic_eq:")
+st.title(":material/graphic_eq: Soundalike")
+st.caption("Find songs that sound like your favourite song")
+st.divider()
 
 text = st.text_input("Search for a song or artist")
 
@@ -23,8 +25,9 @@ if text:
             chosen = results[labels.index(choice)]
 
             if st.button("Recommend"):
-                response = httpx.get("http://127.0.0.1:5000/recommend", params={"id": chosen["id"]}, timeout=5)
-                response.raise_for_status()
+                with st.spinner("Finding similar songs..."):
+                    response = httpx.get("http://127.0.0.1:5000/recommend", params={"id": chosen["id"]}, timeout=5)
+                    response.raise_for_status()
 
                 data = response.json()
                 searched = data["searched"]
@@ -32,7 +35,8 @@ if text:
                 st.subheader(f"Results for {searched['name']} by {searched['artists']}")
 
                 for rec in data["recommendations"]:
-                    st.write(f"{rec['name']} - {rec['artists']}")
+                    score = round(rec["similarity_score"] * 100, 1)
+                    st.write(f"{rec['name']} - {rec['artists']} ({score}% match)")
 
     except httpx.HTTPStatusError:
         st.error(response.json()["error"])

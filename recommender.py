@@ -1,6 +1,7 @@
-import pandas as pd
-import numpy as np
 import ast
+
+import numpy as np
+import pandas as pd
 
 
 # Turns "['Ciara', 'Justin Timberlake']" into "Ciara, Justin Timberlake"
@@ -52,7 +53,7 @@ def search_songs(text):
 
     return top10[["id", "name", "artists"]].to_dict("records")
 
-# Finds the 5 songs most similar to song_name
+# Finds the 5 songs most similar to the song with song_id
 def find_similar(song_id):
     matches = df[df["id"] == song_id]
 
@@ -67,8 +68,8 @@ def find_similar(song_id):
     for v in vector_space_scaled:
         similarities.append(cosine_similarity(song_vector, v))
 
-    df["similarity_score"] = similarities
+    scored = df.assign(similarity_score=similarities)
+    top5 = scored.sort_values(by="similarity_score", ascending=False).iloc[1:6]
 
-    top5 = df.sort_values(by="similarity_score", ascending=False).iloc[1:6]
     recommendations = top5[["name", "artists", "similarity_score"]].to_dict("records")
     return {"searched": searched_song, "recommendations": recommendations}

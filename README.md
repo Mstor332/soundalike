@@ -1,9 +1,8 @@
 # Soundalike
 
-Find songs that sound like your favourite song.
-
-Type in a song, and Soundalike recommends 5 songs with a similar sound,
-based on Spotify audio features like tempo, energy and danceability.
+Search for a song or artist, pick the right song, and Soundalike recommends
+5 songs with a similar sound, based on Spotify audio features like tempo,
+energy and danceability.
 
 ## How it works
 
@@ -27,6 +26,8 @@ data.csv         The song dataset
 Requires [uv](https://docs.astral.sh/uv/).
 
 ```
+git clone https://github.com/Mstor332/soundalike.git
+cd soundalike
 uv sync
 ```
 
@@ -36,6 +37,9 @@ Run the API and the frontend in two terminals:
 uv run song_api.py                  # terminal 1
 uv run streamlit run song_app.py    # terminal 2
 ```
+
+The API takes a few seconds to load the dataset. Wait until it says
+"Running on http://127.0.0.1:5000" before searching.
 
 Open http://localhost:8501 in your browser.
 
@@ -48,5 +52,3 @@ Open http://localhost:8501 in your browser.
 | GET | `/recommend?id=<song id>` | Returns the chosen song and 5 similar songs |
 
 Errors: `400` if `q` or `id` is missing, `404` if no song has the given id.
-
-More features coming soon...
